@@ -1,0 +1,686 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LEVI'Z — Minimal Luxury Fashion & Tailoring</title>
+  <meta name="description" content="Discover Levi'z modern luxury menswear, womenswear, outerwear, and accessories. Premium Italian fabrics and minimalist elegance." />
+  
+  <!-- FontAwesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+
+  <!-- Top Announcement Bar -->
+  <div class="top-bar">
+    <span>COMPLIMENTARY WORLDWIDE EXPRESS SHIPPING ON ORDERS OVER $200 — USE CODE <strong style="color:#fff;">LEVIZ10</strong></span>
+  </div>
+
+  <!-- Main Navigation Header -->
+  <header class="navbar">
+    <div class="container nav-container">
+      <a href="#home" class="brand-logo" onclick="App.navigateTo('home')">
+        <span class="logo-main">LEVI'Z</span>
+        <span class="logo-sub">MILANO &bull; NEW YORK</span>
+      </a>
+
+      <!-- Navigation Links & Mega Menu -->
+      <nav>
+        <ul class="nav-links">
+          <li><a href="#home" class="nav-link active" onclick="App.navigateTo('home')">Home</a></li>
+          <li class="nav-item-mega">
+            <a href="#shop" class="nav-link" onclick="App.navigateTo('shop')">Shop <i class="fa-solid fa-chevron-down" style="font-size:0.65rem;"></i></a>
+            <div class="mega-menu">
+              <div class="container mega-grid">
+                <div class="mega-col">
+                  <h4>Menswear</h4>
+                  <ul>
+                    <li><a href="#men" onclick="App.navigateTo('men')">Tailored Blazers</a></li>
+                    <li><a href="#men" onclick="App.navigateTo('men')">Pleated Trousers</a></li>
+                    <li><a href="#men" onclick="App.navigateTo('men')">Cashmere Knitwear</a></li>
+                  </ul>
+                </div>
+                <div class="mega-col">
+                  <h4>Womenswear</h4>
+                  <ul>
+                    <li><a href="#women" onclick="App.navigateTo('women')">Silk Dresses</a></li>
+                    <li><a href="#women" onclick="App.navigateTo('women')">Oversized Sweaters</a></li>
+                    <li><a href="#women" onclick="App.navigateTo('women')">Leather Outerwear</a></li>
+                  </ul>
+                </div>
+                <div class="mega-col">
+                  <h4>Collections</h4>
+                  <ul>
+                    <li><a href="#new-arrivals" onclick="App.navigateTo('new-arrivals')">New Arrivals</a></li>
+                    <li><a href="#best-sellers" onclick="App.navigateTo('best-sellers')">Best Sellers</a></li>
+                  </ul>
+                </div>
+                <div class="mega-col">
+                  <h4>Brand Story</h4>
+                  <ul>
+                    <li><a href="#about" onclick="App.navigateTo('about')">About Us</a></li>
+                    <li><a href="#contact" onclick="App.navigateTo('contact')">Contact</a></li>
+                    <li><a href="#faq" onclick="App.navigateTo('faq')">FAQ</a></li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </li>
+          <li><a href="#men" class="nav-link" onclick="App.navigateTo('men')">Men</a></li>
+          <li><a href="#women" class="nav-link" onclick="App.navigateTo('women')">Women</a></li>
+          <li><a href="#new-arrivals" class="nav-link" onclick="App.navigateTo('new-arrivals')">New Arrivals</a></li>
+          <li><a href="#best-sellers" class="nav-link" onclick="App.navigateTo('best-sellers')">Best Sellers</a></li>
+        </ul>
+      </nav>
+
+      <!-- Header Action Icons -->
+      <div class="nav-actions">
+        <!-- Search Trigger -->
+        <button class="icon-btn" onclick="App.toggleSearchModal(true)" title="Search">
+          <i class="fa-solid fa-magnifying-glass"></i>
+        </button>
+
+        <!-- Wishlist Icon -->
+        <button class="icon-btn" onclick="App.navigateTo('wishlist')" title="Wishlist">
+          <i class="fa-regular fa-heart"></i>
+          <span class="badge" id="wishlistBadge">0</span>
+        </button>
+
+        <!-- Shopping Cart Icon -->
+        <button class="icon-btn" onclick="App.toggleCartDrawer(true)" title="Bag">
+          <i class="fa-solid fa-bag-shopping"></i>
+          <span class="badge" id="cartBadge">0</span>
+        </button>
+
+        <!-- Theme Toggle -->
+        <button class="icon-btn" onclick="Store.toggleTheme()" title="Toggle Dark/Light Mode">
+          <i class="fa-solid fa-moon" id="themeIcon"></i>
+        </button>
+
+        <!-- User Profile Icon / Dropdown -->
+        <button class="icon-btn" onclick="App.handleUserIconClick()" title="Account">
+          <i class="fa-regular fa-user"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Search Modal Overlay -->
+  <div class="search-modal" id="searchModal">
+    <div class="search-box-container">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1rem;">
+        <h3 class="font-cinzel text-gold">Search Catalog</h3>
+        <button onclick="App.toggleSearchModal(false)" style="color:#fff; font-size:1.5rem;"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <input type="text" id="searchInput" class="search-input" placeholder="Search blazers, silk dresses, leather coats..." oninput="App.handleLiveSearch(this.value)" />
+      <div class="search-results-dropdown glass-panel" id="searchResults"></div>
+    </div>
+  </div>
+
+  <!-- Slide-Over Shopping Cart Drawer -->
+  <div class="cart-drawer" id="cartDrawer">
+    <div class="cart-drawer-header">
+      <h3 class="font-cinzel text-gold"><i class="fa-solid fa-bag-shopping"></i> Shopping Bag</h3>
+      <button onclick="App.toggleCartDrawer(false)"><i class="fa-solid fa-xmark" style="font-size:1.2rem;"></i></button>
+    </div>
+    <div class="cart-drawer-body" id="cartDrawerItems"></div>
+    <div class="cart-drawer-footer">
+      <div style="display:flex; justify-content:space-between; margin-bottom:1rem; font-size:1.1rem; font-weight:700;">
+        <span>Subtotal</span>
+        <span class="text-gold" id="cartDrawerSubtotal">$0.00</span>
+      </div>
+      <button class="btn btn-primary" style="width:100%; margin-bottom:0.75rem;" onclick="App.toggleCartDrawer(false); App.navigateTo('checkout');">
+        Proceed to Checkout
+      </button>
+      <button class="btn btn-outline" style="width:100%;" onclick="App.toggleCartDrawer(false); App.navigateTo('cart');">
+        View Full Bag
+      </button>
+    </div>
+  </div>
+
+  <!-- MAIN VIEWS CONTAINER -->
+  <main id="mainContainer">
+
+    <!-- 1. HOME VIEW -->
+    <section id="view-home" class="view-section">
+      <!-- Hero Banner -->
+      <div class="hero-section">
+        <img src="https://images.unsplash.com/photo-1490481651871-ab68de25d43d?auto=format&fit=crop&q=80&w=1800" alt="Levi'z Hero" class="hero-bg" />
+        <div class="hero-overlay"></div>
+        <div class="container hero-content">
+          <div class="hero-subtitle">AUTUMN / WINTER 2026 COLLECTION</div>
+          <h1 class="hero-title">Timeless Elegance.<br/>Architectural Tailoring.</h1>
+          <p class="hero-desc">Discover Levi'z precision-crafted blazers, Mongolian cashmere knits, and handcrafted Italian leather outerwear designed for modern connoisseurs.</p>
+          <div class="btn-group">
+            <button class="btn btn-primary" onclick="App.navigateTo('shop')">Explore Collection <i class="fa-solid fa-arrow-right"></i></button>
+            <button class="btn btn-outline" onclick="App.navigateTo('new-arrivals')">New Arrivals</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Featured Categories -->
+      <div class="container section">
+        <div class="section-title-wrap">
+          <div class="section-subtitle">CURATED CATEGORIES</div>
+          <h2 class="section-title">The Essential Wardrobe</h2>
+        </div>
+        <div class="category-grid">
+          <div class="category-card" onclick="App.navigateTo('men')">
+            <img src="https://images.unsplash.com/photo-1617137968427-85924c800a22?auto=format&fit=crop&q=80&w=800" alt="Menswear" />
+            <div class="category-card-overlay">
+              <h3 class="category-card-title">Menswear</h3>
+              <span class="category-card-link">Shop Menswear <i class="fa-solid fa-arrow-right"></i></span>
+            </div>
+          </div>
+          <div class="category-card" onclick="App.navigateTo('women')">
+            <img src="https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&q=80&w=800" alt="Womenswear" />
+            <div class="category-card-overlay">
+              <h3 class="category-card-title">Womenswear</h3>
+              <span class="category-card-link">Shop Womenswear <i class="fa-solid fa-arrow-right"></i></span>
+            </div>
+          </div>
+          <div class="category-card" onclick="App.navigateTo('shop')">
+            <img src="https://images.unsplash.com/photo-1544441893-675973e31985?auto=format&fit=crop&q=80&w=800" alt="Outerwear" />
+            <div class="category-card-overlay">
+              <h3 class="category-card-title">Outerwear & Leather</h3>
+              <span class="category-card-link">Shop Outerwear <i class="fa-solid fa-arrow-right"></i></span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Trending Products -->
+      <div class="container section">
+        <div class="section-title-wrap">
+          <div class="section-subtitle">TRENDING NOW</div>
+          <h2 class="section-title">Highlights Of The Season</h2>
+        </div>
+        <div class="product-grid" id="homeTrendingGrid"></div>
+      </div>
+
+      <!-- Flash Sale Banner with Live Timer -->
+      <div class="container">
+        <div class="flash-sale-banner">
+          <div>
+            <div class="font-cinzel text-gold" style="font-size:0.85rem; letter-spacing:0.2em; margin-bottom:0.5rem;">LIMITED TIME EXCLUSIVE</div>
+            <h2 class="font-serif" style="font-size:2.2rem; margin-bottom:0.5rem;">Private Flash Sale &bull; 20% OFF</h2>
+            <p style="color:var(--text-secondary);">Apply coupon code <strong style="color:var(--accent-gold);">LUXURY20</strong> at checkout.</p>
+          </div>
+          <div class="countdown-timer">
+            <div class="timer-box"><div class="timer-number" id="timerHours">08</div><div class="timer-label">Hours</div></div>
+            <div class="timer-box"><div class="timer-number" id="timerMins">42</div><div class="timer-label">Mins</div></div>
+            <div class="timer-box"><div class="timer-number" id="timerSecs">19</div><div class="timer-label">Secs</div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Customer Reviews -->
+      <div class="container section">
+        <div class="section-title-wrap">
+          <div class="section-subtitle">CLIENT TESTIMONIALS</div>
+          <h2 class="section-title">Endorsed By Connoisseurs</h2>
+        </div>
+        <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(300px, 1fr)); gap:2rem;">
+          <div class="glass-panel" style="padding:2rem; border-radius:var(--radius-md);">
+            <div class="text-gold" style="margin-bottom:1rem;"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+            <p style="font-style:italic; margin-bottom:1.5rem; color:var(--text-secondary);">"The double-breasted Merino blazer exceeded my highest expectations. The shoulder drop and canvas chest piece rival Savile Row bespoke suits."</p>
+            <h4 class="font-serif" style="font-size:1.1rem;">Alexander Vance</h4>
+            <span style="font-size:0.75rem; color:var(--text-muted);">Verified Buyer &bull; New York</span>
+          </div>
+          <div class="glass-panel" style="padding:2rem; border-radius:var(--radius-md);">
+            <div class="text-gold" style="margin-bottom:1rem;"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+            <p style="font-style:italic; margin-bottom:1.5rem; color:var(--text-secondary);">"The Mongolian cashmere sweater feels like silk against skin. Packaging came with a custom garment bag and brass hanger."</p>
+            <h4 class="font-serif" style="font-size:1.1rem;">Elena Rostova</h4>
+            <span style="font-size:0.75rem; color:var(--text-muted);">Verified Buyer &bull; Milan</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Newsletter Subscription -->
+      <div class="container section">
+        <div class="glass-panel" style="padding:4rem 2rem; border-radius:var(--radius-lg); text-align:center; max-width:850px; margin:0 auto;">
+          <div class="font-cinzel text-gold" style="margin-bottom:0.5rem;">BECOME AN INSIDER</div>
+          <h2 class="font-serif" style="font-size:2.2rem; margin-bottom:1rem;">Subscribe to Private Sales</h2>
+          <p style="color:var(--text-secondary); margin-bottom:2rem; max-width:550px; margin-left:auto; margin-right:auto;">Receive invitations to private runway previews, seasonal trunk shows, and 15% off your inaugurating order.</p>
+          <form onsubmit="event.preventDefault(); Store.showToast('Thank you for subscribing to Levi\'z Insider'); this.reset();" style="display:flex; gap:0.75rem; max-width:500px; margin:0 auto; flex-wrap:wrap;">
+            <input type="email" placeholder="Enter your email address" required style="flex-grow:1; padding:0.9rem 1.2rem; background:var(--bg-tertiary); border:1px solid var(--border-color); border-radius:var(--radius-sm); color:#fff;" />
+            <button type="submit" class="btn btn-primary">Subscribe</button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. SHOP VIEW -->
+    <section id="view-shop" class="view-section" style="display:none;">
+      <div class="container section">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:2rem; flex-wrap:wrap; gap:1rem;">
+          <div>
+            <h1 class="font-serif" style="font-size:2.5rem;">Catalog Collection</h1>
+            <p style="color:var(--text-secondary);">Browse all minimal luxury garments and accessories.</p>
+          </div>
+          <div style="display:flex; gap:1rem; align-items:center;">
+            <label style="font-size:0.85rem; color:var(--text-muted);">Sort By:</label>
+            <select id="shopSortSelect" onchange="App.handleSortChange(this.value)" style="padding:0.6rem 1rem; background:var(--bg-tertiary); border:1px solid var(--border-color); border-radius:var(--radius-sm);">
+              <option value="newest">Newest Arrivals</option>
+              <option value="price-low">Price: Low to High</option>
+              <option value="price-high">Price: High to Low</option>
+              <option value="rating">Highest Rated</option>
+            </select>
+          </div>
+        </div>
+
+        <div style="display:grid; grid-template-columns: 260px 1fr; gap:2.5rem;">
+          <!-- Filter Sidebar -->
+          <aside class="glass-panel" style="padding:1.5rem; border-radius:var(--radius-md); height:fit-content;">
+            <h3 class="font-cinzel text-gold" style="margin-bottom:1.5rem; font-size:1rem;">Filter Catalog</h3>
+            
+            <div style="margin-bottom:2rem;">
+              <h4 style="font-size:0.85rem; text-transform:uppercase; margin-bottom:0.75rem;">Categories</h4>
+              <div style="display:flex; flex-direction:column; gap:0.5rem; font-size:0.85rem;">
+                <label><input type="radio" name="catFilter" value="all" checked onchange="App.handleCategoryFilter(null)" /> All Products</label>
+                <label><input type="radio" name="catFilter" value="men" onchange="App.handleCategoryFilter('men')" /> Menswear</label>
+                <label><input type="radio" name="catFilter" value="women" onchange="App.handleCategoryFilter('women')" /> Womenswear</label>
+                <label><input type="radio" name="catFilter" value="outerwear" onchange="App.handleCategoryFilter('outerwear')" /> Outerwear</label>
+                <label><input type="radio" name="catFilter" value="accessories" onchange="App.handleCategoryFilter('accessories')" /> Accessories</label>
+              </div>
+            </div>
+
+            <div>
+              <h4 style="font-size:0.85rem; text-transform:uppercase; margin-bottom:0.75rem;">Max Price: $<span id="priceVal">1000</span></h4>
+              <input type="range" min="100" max="1200" step="50" value="1000" oninput="document.getElementById('priceVal').innerText = this.value; App.handlePriceFilter(this.value);" style="width:100%; accent-color:var(--accent-gold);" />
+            </div>
+          </aside>
+
+          <!-- Shop Grid -->
+          <div class="product-grid" id="shopProductGrid"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. MEN VIEW -->
+    <section id="view-men" class="view-section" style="display:none;">
+      <div class="container section">
+        <div class="section-title-wrap">
+          <div class="section-subtitle">GENTLEMEN'S TAILORING</div>
+          <h2 class="section-title">Menswear Collection</h2>
+        </div>
+        <div class="product-grid" id="menProductGrid"></div>
+      </div>
+    </section>
+
+    <!-- 4. WOMEN VIEW -->
+    <section id="view-women" class="view-section" style="display:none;">
+      <div class="container section">
+        <div class="section-title-wrap">
+          <div class="section-subtitle">WOMENSWEAR ELEGANCE</div>
+          <h2 class="section-title">Women's Collection</h2>
+        </div>
+        <div class="product-grid" id="womenProductGrid"></div>
+      </div>
+    </section>
+
+    <!-- 5. NEW ARRIVALS VIEW -->
+    <section id="view-new-arrivals" class="view-section" style="display:none;">
+      <div class="container section">
+        <div class="section-title-wrap">
+          <div class="section-subtitle">NEW ARRIVALS</div>
+          <h2 class="section-title">Fresh From The Runway</h2>
+        </div>
+        <div class="product-grid" id="newArrivalsGrid"></div>
+      </div>
+    </section>
+
+    <!-- 6. BEST SELLERS VIEW -->
+    <section id="view-best-sellers" class="view-section" style="display:none;">
+      <div class="container section">
+        <div class="section-title-wrap">
+          <div class="section-subtitle">MOST COVETED</div>
+          <h2 class="section-title">Best Sellers</h2>
+        </div>
+        <div class="product-grid" id="bestSellersGrid"></div>
+      </div>
+    </section>
+
+    <!-- 7. PRODUCT DETAIL VIEW -->
+    <section id="view-product-detail" class="view-section" style="display:none;">
+      <div class="container section" id="productDetailContainer"></div>
+    </section>
+
+    <!-- 8. WISHLIST VIEW -->
+    <section id="view-wishlist" class="view-section" style="display:none;">
+      <div class="container section">
+        <h1 class="font-serif" style="font-size:2.2rem; margin-bottom:1.5rem;">Your Wishlist</h1>
+        <div class="product-grid" id="wishlistGrid"></div>
+      </div>
+    </section>
+
+    <!-- 9. SHOPPING CART VIEW -->
+    <section id="view-cart" class="view-section" style="display:none;">
+      <div class="container section">
+        <h1 class="font-serif" style="font-size:2.4rem; margin-bottom:2rem;">Shopping Bag</h1>
+        <div style="display:grid; grid-template-columns: 2fr 1fr; gap:2.5rem;" id="cartPageLayout">
+          <div id="cartPageItems"></div>
+          <div class="glass-panel" style="padding:2rem; border-radius:var(--radius-md); height:fit-content;">
+            <h3 class="font-cinzel text-gold" style="margin-bottom:1.5rem;">Order Summary</h3>
+            
+            <div style="display:flex; justify-content:space-between; margin-bottom:0.75rem;">
+              <span>Subtotal</span>
+              <span id="cartPageSubtotal">$0.00</span>
+            </div>
+            <div style="display:flex; justify-content:space-between; margin-bottom:0.75rem; color:var(--accent-gold);">
+              <span>Discount</span>
+              <span id="cartPageDiscount">-$0.00</span>
+            </div>
+            <div style="display:flex; justify-content:space-between; margin-bottom:0.75rem;">
+              <span>Estimated Shipping</span>
+              <span id="cartPageShipping">$15.00</span>
+            </div>
+            <div style="display:flex; justify-content:space-between; margin-bottom:1.5rem;">
+              <span>Estimated Tax (8%)</span>
+              <span id="cartPageTax">$0.00</span>
+            </div>
+            <hr style="border-color:var(--border-color); margin-bottom:1.5rem;" />
+            <div style="display:flex; justify-content:space-between; font-size:1.25rem; font-weight:700; margin-bottom:2rem;">
+              <span>Total</span>
+              <span class="text-gold" id="cartPageTotal">$0.00</span>
+            </div>
+
+            <!-- Coupon Box -->
+            <div style="display:flex; gap:0.5rem; margin-bottom:1.5rem;">
+              <input type="text" id="cartCouponInput" placeholder="Coupon Code (e.g. LEVIZ10)" style="flex-grow:1; padding:0.6rem 0.9rem; background:var(--bg-tertiary); border:1px solid var(--border-color); border-radius:var(--radius-sm);" />
+              <button class="btn btn-outline" style="padding:0.6rem 1.2rem;" onclick="App.applyCartCoupon()">Apply</button>
+            </div>
+
+            <button class="btn btn-primary" style="width:100%;" onclick="App.navigateTo('checkout')">
+              Proceed to Checkout <i class="fa-solid fa-arrow-right"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 10. CHECKOUT VIEW -->
+    <section id="view-checkout" class="view-section" style="display:none;">
+      <div class="container section">
+        <h1 class="font-serif" style="font-size:2.4rem; margin-bottom:2rem;">Checkout</h1>
+        <form onsubmit="App.handleOrderSubmit(event)" style="display:grid; grid-template-columns: 1.8fr 1.2fr; gap:2.5rem;">
+          <div>
+            <div class="glass-panel" style="padding:2rem; border-radius:var(--radius-md); margin-bottom:2rem;">
+              <h3 class="font-cinzel text-gold" style="margin-bottom:1.5rem;">1. Shipping Information</h3>
+              <div style="display:grid; grid-template-columns:1fr 1fr; gap:1rem; margin-bottom:1rem;">
+                <input type="text" id="chkName" placeholder="Full Name" required style="padding:0.8rem; background:var(--bg-tertiary); border:1px solid var(--border-color); border-radius:var(--radius-sm);" />
+                <input type="email" id="chkEmail" placeholder="Email Address" required style="padding:0.8rem; background:var(--bg-tertiary); border:1px solid var(--border-color); border-radius:var(--radius-sm);" />
+              </div>
+              <div style="margin-bottom:1rem;">
+                <input type="tel" id="chkPhone" placeholder="Phone Number" required style="width:100%; padding:0.8rem; background:var(--bg-tertiary); border:1px solid var(--border-color); border-radius:var(--radius-sm);" />
+              </div>
+              <div style="margin-bottom:1rem;">
+                <input type="text" id="chkAddress" placeholder="Street Address" required style="width:100%; padding:0.8rem; background:var(--bg-tertiary); border:1px solid var(--border-color); border-radius:var(--radius-sm);" />
+              </div>
+              <div style="display:grid; grid-template-columns:1fr 1fr; gap:1rem;">
+                <input type="text" id="chkCity" placeholder="City" required style="padding:0.8rem; background:var(--bg-tertiary); border:1px solid var(--border-color); border-radius:var(--radius-sm);" />
+                <input type="text" id="chkZip" placeholder="Zip Code" required style="padding:0.8rem; background:var(--bg-tertiary); border:1px solid var(--border-color); border-radius:var(--radius-sm);" />
+              </div>
+            </div>
+
+            <div class="glass-panel" style="padding:2rem; border-radius:var(--radius-md);">
+              <h3 class="font-cinzel text-gold" style="margin-bottom:1.5rem;">2. Payment Options</h3>
+              <div style="display:flex; flex-direction:column; gap:0.75rem;">
+                <label style="display:flex; align-items:center; gap:0.75rem; padding:1rem; border:1px solid var(--border-color); border-radius:var(--radius-sm); cursor:pointer;">
+                  <input type="radio" name="paymentMethod" value="RAZORPAY" checked /> Razorpay / Cards / UPI / NetBanking
+                </label>
+                <label style="display:flex; align-items:center; gap:0.75rem; padding:1rem; border:1px solid var(--border-color); border-radius:var(--radius-sm); cursor:pointer;">
+                  <input type="radio" name="paymentMethod" value="COD" /> Cash on Delivery (COD)
+                </label>
+              </div>
+            </div>
+          </div>
+
+          <div class="glass-panel" style="padding:2rem; border-radius:var(--radius-md); height:fit-content;">
+            <h3 class="font-cinzel text-gold" style="margin-bottom:1.5rem;">Order Summary</h3>
+            <div id="checkoutSummaryItems" style="margin-bottom:1.5rem;"></div>
+            <hr style="border-color:var(--border-color); margin-bottom:1.5rem;" />
+            <div style="display:flex; justify-content:space-between; font-size:1.3rem; font-weight:700; margin-bottom:2rem;">
+              <span>Total Pay</span>
+              <span class="text-gold" id="checkoutTotalPay">$0.00</span>
+            </div>
+            <button type="submit" class="btn btn-primary" style="width:100%;">
+              Place Order & Pay <i class="fa-solid fa-lock" style="margin-left:0.5rem;"></i>
+            </button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- 11. ORDER SUCCESS VIEW -->
+    <section id="view-order-success" class="view-section" style="display:none;">
+      <div class="container section" style="text-align:center; max-width:650px;">
+        <div style="font-size:4rem; color:var(--accent-gold); margin-bottom:1rem;"><i class="fa-solid fa-circle-check"></i></div>
+        <h1 class="font-serif" style="font-size:2.5rem; margin-bottom:0.5rem;">Order Confirmed</h1>
+        <p style="color:var(--text-secondary); margin-bottom:2rem;">Thank you for your order with Levi'z. A confirmation receipt has been sent to your email.</p>
+        <div class="glass-panel" style="padding:2rem; border-radius:var(--radius-md); text-align:left; margin-bottom:2rem;" id="orderSuccessDetails"></div>
+        <button class="btn btn-primary" onclick="App.navigateTo('home')">Return to Homepage</button>
+      </div>
+    </section>
+
+    <!-- 12. LOGIN VIEW -->
+    <section id="view-login" class="view-section" style="display:none;">
+      <div class="container section" style="max-width:480px;">
+        <div class="glass-panel" style="padding:3rem 2rem; border-radius:var(--radius-lg);">
+          <div class="font-cinzel text-gold" style="text-align:center; margin-bottom:0.5rem;">MY ACCOUNT</div>
+          <h2 class="font-serif" style="text-align:center; margin-bottom:2rem;">Sign In To Levi'z</h2>
+          <form onsubmit="App.handleLogin(event)">
+            <div style="margin-bottom:1.25rem;">
+              <label style="font-size:0.8rem; text-transform:uppercase; color:var(--text-muted);">Email Address</label>
+              <input type="email" id="loginEmail" required value="alex@leviz.com" style="width:100%; padding:0.8rem; background:var(--bg-tertiary); border:1px solid var(--border-color); border-radius:var(--radius-sm); margin-top:0.4rem;" />
+            </div>
+            <div style="margin-bottom:1.8rem;">
+              <label style="font-size:0.8rem; text-transform:uppercase; color:var(--text-muted);">Password</label>
+              <input type="password" id="loginPassword" required value="Password123!" style="width:100%; padding:0.8rem; background:var(--bg-tertiary); border:1px solid var(--border-color); border-radius:var(--radius-sm); margin-top:0.4rem;" />
+            </div>
+            <button type="submit" class="btn btn-primary" style="width:100%; margin-bottom:1.5rem;">Sign In</button>
+          </form>
+          <div style="text-align:center; font-size:0.85rem; color:var(--text-secondary);">
+            Don't have an account? <a href="#register" class="text-gold" onclick="App.navigateTo('register')">Register Now</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 13. REGISTER VIEW -->
+    <section id="view-register" class="view-section" style="display:none;">
+      <div class="container section" style="max-width:480px;">
+        <div class="glass-panel" style="padding:3rem 2rem; border-radius:var(--radius-lg);">
+          <div class="font-cinzel text-gold" style="text-align:center; margin-bottom:0.5rem;">CREATE ACCOUNT</div>
+          <h2 class="font-serif" style="text-align:center; margin-bottom:2rem;">Join Levi'z</h2>
+          <form onsubmit="App.handleRegister(event)">
+            <div style="margin-bottom:1rem;">
+              <input type="text" id="regName" placeholder="Full Name" required style="width:100%; padding:0.8rem; background:var(--bg-tertiary); border:1px solid var(--border-color); border-radius:var(--radius-sm);" />
+            </div>
+            <div style="margin-bottom:1rem;">
+              <input type="email" id="regEmail" placeholder="Email Address" required style="width:100%; padding:0.8rem; background:var(--bg-tertiary); border:1px solid var(--border-color); border-radius:var(--radius-sm);" />
+            </div>
+            <div style="margin-bottom:1.5rem;">
+              <input type="password" id="regPassword" placeholder="Password (min 6 chars)" required minlength="6" style="width:100%; padding:0.8rem; background:var(--bg-tertiary); border:1px solid var(--border-color); border-radius:var(--radius-sm);" />
+            </div>
+            <button type="submit" class="btn btn-primary" style="width:100%; margin-bottom:1.5rem;">Create Account</button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- 14. USER PROFILE VIEW -->
+    <section id="view-profile" class="view-section" style="display:none;">
+      <div class="container section">
+        <h1 class="font-serif" style="font-size:2.2rem; margin-bottom:2rem;">My Profile</h1>
+        <div class="glass-panel" style="padding:2rem; border-radius:var(--radius-md); max-width:600px;" id="profileDetailsContainer"></div>
+      </div>
+    </section>
+
+    <!-- 15. ORDER HISTORY VIEW -->
+    <section id="view-order-history" class="view-section" style="display:none;">
+      <div class="container section">
+        <h1 class="font-serif" style="font-size:2.2rem; margin-bottom:2rem;">Order History</h1>
+        <div id="orderHistoryList"></div>
+      </div>
+    </section>
+
+    <!-- 16. CONTACT VIEW -->
+    <section id="view-contact" class="view-section" style="display:none;">
+      <div class="container section">
+        <div class="section-title-wrap">
+          <div class="section-subtitle">CONCIERGE SERVICES</div>
+          <h2 class="section-title">Contact Client Relations</h2>
+        </div>
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:3rem; max-width:1000px; margin:0 auto;">
+          <div>
+            <h3 class="font-serif" style="font-size:1.5rem; margin-bottom:1rem;">Milan Flagship Atelier</h3>
+            <p style="color:var(--text-secondary); margin-bottom:1.5rem;">Via Monte Napoleone 8, 20121 Milano, Italy<br/>Email: concierge@leviz.com<br/>Tel: +39 02 7600 1234</p>
+            <h3 class="font-serif" style="font-size:1.5rem; margin-bottom:1rem;">New York Salon</h3>
+            <p style="color:var(--text-secondary);">100 Fifth Avenue, New York, NY 10011</p>
+          </div>
+          <form class="glass-panel" style="padding:2rem; border-radius:var(--radius-md);" onsubmit="event.preventDefault(); Store.showToast('Message sent to Levi\'z Concierge'); this.reset();">
+            <input type="text" placeholder="Your Name" required style="width:100%; padding:0.8rem; background:var(--bg-tertiary); border:1px solid var(--border-color); border-radius:var(--radius-sm); margin-bottom:1rem;" />
+            <input type="email" placeholder="Your Email" required style="width:100%; padding:0.8rem; background:var(--bg-tertiary); border:1px solid var(--border-color); border-radius:var(--radius-sm); margin-bottom:1rem;" />
+            <textarea placeholder="How may our concierge assist you?" rows="4" required style="width:100%; padding:0.8rem; background:var(--bg-tertiary); border:1px solid var(--border-color); border-radius:var(--radius-sm); margin-bottom:1.5rem;"></textarea>
+            <button type="submit" class="btn btn-primary" style="width:100%;">Submit Inquiry</button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- 17. ABOUT VIEW -->
+    <section id="view-about" class="view-section" style="display:none;">
+      <div class="container section" style="max-width:900px; text-align:center;">
+        <div class="section-subtitle">OUR HERITAGE</div>
+        <h1 class="font-serif" style="font-size:3rem; margin-bottom:1.5rem;">Craftsmanship Without Compromise</h1>
+        <p style="font-size:1.1rem; color:var(--text-secondary); line-height:1.8; margin-bottom:2rem;">Founded in Milan with a commitment to architectural silhouettes and quiet luxury, Levi'z curates timeless wardrobe pillars. Every piece is constructed with Italian canvas interiors, double-faced cashmere, and ethical craftsmanship.</p>
+        <img src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&q=80&w=1200" alt="Atelier" style="border-radius:var(--radius-lg); margin-top:2rem;" />
+      </div>
+    </section>
+
+    <!-- 18. FAQ VIEW -->
+    <section id="view-faq" class="view-section" style="display:none;">
+      <div class="container section" style="max-width:800px;">
+        <h1 class="font-serif" style="font-size:2.4rem; text-align:center; margin-bottom:2.5rem;">Frequently Asked Questions</h1>
+        <div style="display:flex; flex-direction:column; gap:1.25rem;">
+          <div class="glass-panel" style="padding:1.5rem; border-radius:var(--radius-md);">
+            <h3 class="font-serif" style="font-size:1.2rem; color:var(--accent-gold); margin-bottom:0.5rem;">What are your international shipping timeframes?</h3>
+            <p style="color:var(--text-secondary);">We offer complimentary DHL Express delivery worldwide on orders over $200. Transit times range from 2 to 4 business days.</p>
+          </div>
+          <div class="glass-panel" style="padding:1.5rem; border-radius:var(--radius-md);">
+            <h3 class="font-serif" style="font-size:1.2rem; color:var(--accent-gold); margin-bottom:0.5rem;">What is your return policy?</h3>
+            <p style="color:var(--text-secondary);">Complimentary returns within 30 days of receipt in original unworn condition with security tags intact.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ADMIN DASHBOARD VIEW -->
+    <section id="view-admin" class="view-section" style="display:none;">
+      <div class="container section">
+        <h1 class="font-serif" style="font-size:2.4rem; margin-bottom:2rem;"><i class="fa-solid fa-chart-line text-gold"></i> Admin Management Portal</h1>
+        
+        <div class="admin-stats-grid">
+          <div class="stat-card">
+            <span style="font-size:0.8rem; color:var(--text-muted);">TOTAL REVENUE</span>
+            <div class="stat-value" id="admRevenue">$12,480.00</div>
+          </div>
+          <div class="stat-card">
+            <span style="font-size:0.8rem; color:var(--text-muted);">TOTAL ORDERS</span>
+            <div class="stat-value" id="admOrders">48</div>
+          </div>
+          <div class="stat-card">
+            <span style="font-size:0.8rem; color:var(--text-muted);">ACTIVE PRODUCTS</span>
+            <div class="stat-value" id="admProducts">8</div>
+          </div>
+          <div class="stat-card">
+            <span style="font-size:0.8rem; color:var(--text-muted);">CUSTOMERS</span>
+            <div class="stat-value" id="admCustomers">124</div>
+          </div>
+        </div>
+
+        <div class="glass-panel" style="padding:2rem; border-radius:var(--radius-md);">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1.5rem;">
+            <h3 class="font-cinzel text-gold">Manage Inventory Catalog</h3>
+            <button class="btn btn-primary" onclick="App.showAddProductModal()"><i class="fa-solid fa-plus"></i> Add Product</button>
+          </div>
+          <div class="table-responsive">
+            <table class="luxury-table">
+              <thead>
+                <tr>
+                  <th>ID</th>
+                  <th>Product</th>
+                  <th>Category</th>
+                  <th>Price</th>
+                  <th>Stock</th>
+                  <th>Status</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="adminProductTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Luxury Footer -->
+  <footer class="footer">
+    <div class="container footer-grid">
+      <div>
+        <div class="brand-logo" style="align-items:flex-start; margin-bottom:1rem;">
+          <span class="logo-main" style="color:#fff;">LEVI'Z</span>
+          <span class="logo-sub">MILANO &bull; NEW YORK</span>
+        </div>
+        <p style="font-size:0.85rem; max-width:320px; margin-bottom:1.5rem;">Architectural silhouettes, fine Italian wools, and minimal luxury aesthetic for discerning clients globally.</p>
+        <div style="display:flex; gap:1rem; font-size:1.2rem; color:var(--accent-gold);">
+          <i class="fa-brands fa-instagram"></i>
+          <i class="fa-brands fa-pinterest"></i>
+          <i class="fa-brands fa-tiktok"></i>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Boutique</h4>
+        <ul>
+          <li><a href="#men" onclick="App.navigateTo('men')">Menswear Collection</a></li>
+          <li><a href="#women" onclick="App.navigateTo('women')">Womenswear Collection</a></li>
+          <li><a href="#new-arrivals" onclick="App.navigateTo('new-arrivals')">New Arrivals</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Concierge</h4>
+        <ul>
+          <li><a href="#contact" onclick="App.navigateTo('contact')">Client Relations</a></li>
+          <li><a href="#faq" onclick="App.navigateTo('faq')">Shipping & Returns</a></li>
+          <li><a href="#admin" onclick="App.navigateTo('admin')">Admin Portal</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Accepted Payments</h4>
+        <div style="display:flex; gap:0.75rem; font-size:1.8rem; color:var(--text-muted); margin-top:0.5rem;">
+          <i class="fa-brands fa-cc-visa"></i>
+          <i class="fa-brands fa-cc-mastercard"></i>
+          <i class="fa-brands fa-cc-amex"></i>
+          <i class="fa-brands fa-cc-apple-pay"></i>
+        </div>
+      </div>
+    </div>
+    <div class="container" style="border-top:1px solid var(--border-color); padding-top:1.5rem; display:flex; justify-content:space-between; font-size:0.75rem; color:var(--text-muted); flex-wrap:wrap; gap:1rem;">
+      <span>&copy; 2026 LEVI'Z S.r.l. All rights reserved.</span>
+      <span>Designed with Minimal Luxury Aesthetics</span>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="js/store.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/components.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
